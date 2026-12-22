@@ -1,0 +1,2 @@
+main { max-width: 1160px; margin: 0 auto; padding: 24px; }
+@media (max-width: 520px) { main { padding: 16px; } }

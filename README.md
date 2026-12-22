@@ -1,59 +1,58 @@
-# EventhubKlibiNourane
+# EventHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.34.
+Catalogue d’événements d’une association étudiante, réalisé en Angular 21. L’application fonctionne côté client avec des données TypeScript.
 
-## Development server
+## Prérequis
 
-To start a local development server, run:
+- Node.js 24.24.0 et npm 11.21.3 utilisés pour le développement
+- Angular 21 et TypeScript 5.9
 
-```bash
-ng serve
+## Installation et lancement
+
+Dans le terminal, à la racine du projet
+
+```powershell
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Ouvrir http://localhost:4200. Pour compiler ou lancer les tests
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```powershell
+npm run build
+npm test -- --watch=false
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Fonctionnalités
 
-```bash
-ng generate --help
-```
+- Catalogue de six événements avec images, dates, lieux et tarifs.
+- Filtrage par catégorie et affichage des favoris.
+- Ajout et retrait des favoris, avec compteur réactif.
+- Pages de détails, présentation et page introuvable.
+- Chargement différé de la page À propos et interface adaptée aux petits écrans.
 
-## Building
+Les favoris sont conservés pendant la navigation dans l’application. Ils sont réinitialisés au rechargement de la page.
 
-To build the project run:
+## Structure
 
-```bash
-ng build
-```
+- **Header** affiche le nom de l’application et les liens de navigation.
+- **EventList** affiche le catalogue, les filtres et le compteur de favoris.
+- **EventCard** reçoit un événement et transmet les clics sur le bouton de favoris au parent.
+- **EventDetails** affiche l’événement correspondant à l’identifiant de la route.
+- **About** présente le projet et se charge à la demande.
+- **NotFound** s’affiche pour les adresses inconnues.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Les données se trouvent dans `src/app/data/events.ts`. Le service `Favorites` conserve les identifiants des favoris pendant la navigation.
 
-## Running unit tests
+## Vérification manuelle
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Ouvrir la liste et sélectionner chaque catégorie.
+- Ajouter puis retirer un favori et vérifier le compteur.
+- Ouvrir un détail puis revenir à la liste.
+- Visiter `/events/999` et une adresse inconnue.
+- Ouvrir À propos et observer son chargement dans l’onglet Network des outils de développement.
+- Vérifier l’affichage à une largeur de téléphone.
 
-```bash
-ng test
-```
+## Captures d’écran
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Captures à ajouter avant la remise, dans `docs/screenshots/` — catalogue, détail et page À propos.
