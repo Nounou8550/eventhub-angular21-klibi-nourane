@@ -1,0 +1,25 @@
+<section class="catalogue">
+  <div class="intro">
+    <p class="eyebrow">ASSOCIATION ÉTUDIANTE</p>
+    <h2>Explore les événements</h2>
+    <p>Ateliers, conférences et rencontres sur le campus.</p>
+  </div>
+  <div class="toolbar">
+    <div class="filters" aria-label="Filtrer par catégorie">
+      @for (item of categories; track item) {
+        <button type="button" [class.selected]="category() === item && !favoritesOnly()"
+          [attr.aria-pressed]="category() === item && !favoritesOnly()" (click)="selectCategory(item)">{{ item }}</button>
+      }
+    </div>
+    <button type="button" [class.selected]="favoritesOnly()" [attr.aria-pressed]="favoritesOnly()" (click)="showFavorites()">
+      Favoris ({{ favoriteCount() }})
+    </button>
+  </div>
+  <div class="grid">
+    @for (event of filteredEvents(); track event.id) {
+      <app-event-card [event]="event" [favorite]="favorites().includes(event.id)" (favoriteToggle)="toggleFavorite($event)" />
+    } @empty {
+      <p>Aucun événement disponible</p>
+    }
+  </div>
+</section>

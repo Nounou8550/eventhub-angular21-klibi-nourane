@@ -1,0 +1,15 @@
+<section class="detail">
+  <a routerLink="/events">← Retour aux événements</a>
+  @if (event(); as item) {
+    <img [src]="item.imageUrl" [alt]="'Illustration : ' + item.category" />
+    <p class="eyebrow">{{ item.category }}</p>
+    <h2>{{ item.title }}</h2>
+    <p>{{ item.description }}</p>
+    <p>Date : {{ item.date | date:'dd/MM/yyyy' }}</p>
+    <p>Lieu : {{ item.place }}</p>
+    <p>Prix : @if (item.price === 0) { Gratuit } @else { {{ item.price | currency:'EUR':'symbol':'1.0-2' }} }</p>
+  } @else {
+    <h2>Événement introuvable</h2>
+    <p>Aucun événement ne correspond à cet identifiant.</p>
+  }
+</section>

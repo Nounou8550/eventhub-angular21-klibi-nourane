@@ -1,0 +1,15 @@
+<article class="card">
+  <img [src]="event().imageUrl" [alt]="'Illustration : ' + event().category" />
+  <div class="content">
+    <span class="category">{{ event().category | uppercase }}</span>
+    <h3>{{ event().title }}</h3>
+    <p>{{ event().date | date:'dd/MM/yyyy' }} · {{ event().place }}</p>
+    <p class="price">@if (event().price === 0) { Gratuit } @else { {{ event().price | currency:'EUR':'symbol':'1.0-2' }} }</p>
+    <div class="actions">
+      <a [routerLink]="['/events', event().id]">Voir les détails</a>
+      <button type="button" [class.active]="favorite()" [attr.aria-pressed]="favorite()" (click)="favoriteToggle.emit(event().id)">
+        {{ favorite() ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+      </button>
+    </div>
+  </div>
+</article>

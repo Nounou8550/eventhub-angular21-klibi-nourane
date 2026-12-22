@@ -1,1 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #17324d; background: #f3f6fa; line-height: 1.5; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+a { color: #185b91; }
+button:focus-visible, a:focus-visible { outline: 3px solid #e09832; outline-offset: 3px; }
+h2, h3, p { margin-top: 0; }
+.eyebrow { color: #35668b; font-weight: 700; font-size: .8rem; letter-spacing: .12em; }
